@@ -3141,3 +3141,120 @@ p {
     font-size: 0.85rem;
     transition: background-color 0.2s ease;
 }
+
+/* ==========================================================================
+   Estilos específicos para Confitería (Garantizado: No sobrescribe app.css)
+   ========================================================================== */
+
+.confiteria-card {
+    background-color: #1a1a1a; /* Fondo oscuro estilo mockup */
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 20px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confiteria-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+}
+
+.confiteria-card-img-container {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.confiteria-card-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.confiteria-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.confiteria-card-price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffc107; /* Color amarillo/dorado típico de resaltado de precios */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.confiteria-qty-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: #0b0c10; /* Fondo más oscuro para el contador */
+    border-radius: 25px;
+    padding: 5px;
+    border: 1px solid #444;
+}
+
+.confiteria-qty-btn {
+    background-color: #2c2c2c;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.confiteria-qty-btn:hover {
+    background-color: #a31d24; /* Hover en rojo temático */
+}
+
+.confiteria-qty-display {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    min-width: 40px;
+    text-align: center;
+    user-select: none;
+}
+
+.confiteria-btn-agregar {
+    background-color: #ffc107; /* Botón amarillo llamativo para "Agregar" */
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.confiteria-btn-agregar:hover {
+    background-color: #e0a800;
+}
+
+.confiteria-btn-agregar:active {
+    transform: scale(0.97);
+}

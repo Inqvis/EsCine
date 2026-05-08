@@ -236,3 +236,101 @@ document.querySelectorAll('[data-confirm-action]').forEach((button) => {
         }
     });
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+    let carrito = [];
+
+    // 1. Manejo de los botones + y - en las tarjetas de productos
+    document.querySelectorAll('.qty-plus').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const display = document.querySelector(`.item-qty-display[data-id="${id}"]`);
+            display.innerText = parseInt(display.innerText) + 1;
+        });
+    });
+
+    document.querySelectorAll('.qty-minus').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const display = document.querySelector(`.item-qty-display[data-id="${id}"]`);
+            let current = parseInt(display.innerText);
+            if (current > 1) display.innerText = current - 1;
+        });
+    });
+
+    // 2. Agregar al carrito
+    document.querySelectorAll('.btn-agregar').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const nombre = this.getAttribute('data-nombre');
+            const precio = parseFloat(this.getAttribute('data-precio'));
+            const cantidad = parseInt(document.querySelector(`.item-qty-display[data-id="${id}"]`).innerText);
+
+            // Verificar si ya existe en el carrito
+            const index = carrito.findIndex(item => item.id === id);
+            if (index > -1) {
+                carrito[index].cantidad += cantidad;
+            } else {
+                carrito.push({ id, nombre, precio, cantidad });
+            }
+
+            // Resetear el display de la tarjeta a 1
+            document.querySelector(`.item-qty-display[data-id="${id}"]`).innerText = "1";
+            actualizarInterfaz();
+        });
+    });
+
+    // 3. Función para actualizar la UI del pedido lateral
+    function actualizarInterfaz() {
+        const listContainer = document.getElementById('cart-items-list');
+        const totalDisplay = document.getElementById('cart-total-display');
+        const payBtn = document.getElementById('btn-pay');
+        
+        listContainer.innerHTML = '';
+        let total = 0;
+
+        if (carrito.length === 0) {
+            listContainer.innerHTML = '<p class="text-muted text-center mt-4">No hay productos seleccionados</p>';
+            payBtn.disabled = true;
+        } else {
+            carrito.forEach((item, index) => {
+                total += item.precio * item.cantidad;
+                const row = document.createElement('div');
+                row.className = 'd-flex justify-content-between align-items-center mb-3 border-bottom border-secondary pb-2';
+                row.innerHTML = `
+                    <div>
+                        <div class="fw-bold">${item.nombre}</div>
+                        <small class="text-warning">${item.cantidad} x $${item.precio.toFixed(2)}</small>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="me-3 fw-bold">$${(item.precio * item.cantidad).toFixed(2)}</span>
+                        <button class="btn btn-sm btn-outline-danger py-0 px-1 border-0" onclick="eliminarDelCarrito(${index})">
+                            &times;
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+            payBtn.disabled = false;
+        }
+
+        totalDisplay.innerText = total.toFixed(2);
+    }
+
+    // 4. Función global para eliminar items (necesaria por el string HTML inyectado)
+    window.eliminarDelCarrito = function(index) {
+        carrito.splice(index, 1);
+        actualizarInterfaz();
+    };
+
+    // 5. Botón de Pagar
+    const btnPay = document.getElementById('btn-pay');
+    if (btnPay) {
+        btnPay.addEventListener('click', function() {
+            const total = document.getElementById('cart-total-display').innerText;
+            alert('¡Pedido confirmado! Total a pagar: $' + total);
+            carrito = [];
+            actualizarInterfaz();
+        });
+    }
+});
