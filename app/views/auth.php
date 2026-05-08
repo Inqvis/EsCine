@@ -16,14 +16,13 @@ $buttonLabel = $isRegister ? 'REGISTRAR' : 'INGRESAR';
 <body class="auth-screen">
     <main class="auth-layout" aria-label="Autenticacion">
         <div class="auth-logo" aria-label="ES Cine">
-            <div class="logo-person" aria-hidden="true"></div>
-            <div class="logo-film"><span>ES</span> <em>Cine</em></div>
+<img src="assets/img/logos/logoblancoOF.png" alt="Logo Cine" style="max-height: 150px; width: auto; border-radius: 12px;">
         </div>
 
         <section class="auth-card">
             <nav class="auth-tabs" aria-label="Opciones de autenticacion">
-                <a class="auth-tab <?= $isRegister ? '' : 'is-active' ?>" href="index.php?page=login">INICIA SESION</a>
-                <a class="auth-tab <?= $isRegister ? 'is-active' : '' ?>" href="index.php?page=register">REGISTRATE</a>
+                <a class="auth-tab <?= $isRegister ? '' : 'is-active' ?>" href="index.php?page=login">Inicia Sesión</a>
+                <a class="auth-tab <?= $isRegister ? 'is-active' : '' ?>" href="index.php?page=register">Registrate</a>
             </nav>
 
             <?php if ($messages !== [] || $errors !== []): ?>
@@ -47,12 +46,12 @@ $buttonLabel = $isRegister ? 'REGISTRAR' : 'INGRESAR';
                 <?php endif; ?>
 
                 <div class="form-field">
-                    <label for="email">Correo electronico</label>
+                    <label for="email">Correo electrónico</label>
                     <input id="email" name="email" type="email" value="<?= e($old['email'] ?? '') ?>" autocomplete="email">
                 </div>
 
                 <div class="form-field">
-                    <label for="password">Contrasena</label>
+                    <label for="password">Contraseña</label>
                     <input id="password" name="password" type="password" autocomplete="<?= $isRegister ? 'new-password' : 'current-password' ?>">
                 </div>
 

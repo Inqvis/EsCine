@@ -74,64 +74,6 @@ p {
     text-align: center;
 }
 
-.logo-person {
-    position: relative;
-    width: 94px;
-    height: 80px;
-    margin: 0 auto;
-    border-radius: 42px 42px 12px 12px;
-    background: #ffffff;
-}
-
-.logo-person::before,
-.logo-person::after {
-    position: absolute;
-    bottom: 20px;
-    width: 22px;
-    height: 76px;
-    border-radius: 18px 18px 8px 8px;
-    background: #ffffff;
-    content: "";
-}
-
-.logo-person::before {
-    left: -28px;
-    transform: rotate(-8deg);
-}
-
-.logo-person::after {
-    right: -28px;
-    transform: rotate(8deg);
-}
-
-.logo-film {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    height: 68px;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 6px solid #ffffff;
-    border-top-width: 8px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2.08rem;
-    line-height: 1;
-    background:
-        repeating-linear-gradient(90deg, #ffffff 0 6px, transparent 6px 13px) top / 100% 8px no-repeat,
-        repeating-linear-gradient(90deg, #ffffff 0 6px, transparent 6px 13px) bottom / 100% 8px no-repeat;
-}
-
-.logo-film span {
-    font-style: normal;
-    font-weight: 700;
-}
-
-.logo-film em {
-    font-weight: 400;
-}
 
 .auth-card {
     width: min(604px, 100%);
@@ -285,65 +227,6 @@ p {
     height: 132px;
     flex: 0 0 184px;
     color: #ffffff;
-}
-
-.brand-person {
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    width: 74px;
-    height: 58px;
-    border-radius: 36px 36px 12px 12px;
-    background: #ffffff;
-    transform: translateX(-50%);
-}
-
-.brand-person::before,
-.brand-person::after {
-    position: absolute;
-    bottom: 18px;
-    width: 18px;
-    height: 68px;
-    border-radius: 14px 14px 8px 8px;
-    background: #ffffff;
-    content: "";
-}
-
-.brand-person::before {
-    left: -24px;
-    transform: rotate(-8deg);
-}
-
-.brand-person::after {
-    right: -24px;
-    transform: rotate(8deg);
-}
-
-.brand-film {
-    position: absolute;
-    right: 0;
-    bottom: 12px;
-    left: 0;
-    display: flex;
-    height: 52px;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 5px solid #ffffff;
-    background:
-        repeating-linear-gradient(90deg, #ffffff 0 5px, transparent 5px 11px) top / 100% 6px no-repeat,
-        repeating-linear-gradient(90deg, #ffffff 0 5px, transparent 5px 11px) bottom / 100% 6px no-repeat;
-    font-size: 1.62rem;
-    line-height: 1;
-}
-
-.brand-film span {
-    font-style: normal;
-    font-weight: 700;
-}
-
-.brand-film em {
-    font-weight: 400;
 }
 
 .topnav,
