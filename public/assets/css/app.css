@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
 :root {
     color-scheme: light;
     --cinema-bg: #001b31;
@@ -30,7 +32,7 @@
 
 body {
     margin: 0;
-    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Bebas Neue", sans-serif;
     line-height: 1.5;
     background: var(--cinema-bg);
     color: var(--text);
@@ -74,6 +76,64 @@ p {
     text-align: center;
 }
 
+.logo-person {
+    position: relative;
+    width: 94px;
+    height: 80px;
+    margin: 0 auto;
+    border-radius: 42px 42px 12px 12px;
+    background: #ffffff;
+}
+
+.logo-person::before,
+.logo-person::after {
+    position: absolute;
+    bottom: 20px;
+    width: 22px;
+    height: 76px;
+    border-radius: 18px 18px 8px 8px;
+    background: #ffffff;
+    content: "";
+}
+
+.logo-person::before {
+    left: -28px;
+    transform: rotate(-8deg);
+}
+
+.logo-person::after {
+    right: -28px;
+    transform: rotate(8deg);
+}
+
+.logo-film {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    height: 68px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 6px solid #ffffff;
+    border-top-width: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.08rem;
+    line-height: 1;
+    background:
+        repeating-linear-gradient(90deg, #ffffff 0 6px, transparent 6px 13px) top / 100% 8px no-repeat,
+        repeating-linear-gradient(90deg, #ffffff 0 6px, transparent 6px 13px) bottom / 100% 8px no-repeat;
+}
+
+.logo-film span {
+    font-style: normal;
+    font-weight: 700;
+}
+
+.logo-film em {
+    font-weight: 400;
+}
 
 .auth-card {
     width: min(604px, 100%);
@@ -227,6 +287,65 @@ p {
     height: 132px;
     flex: 0 0 184px;
     color: #ffffff;
+}
+
+.brand-person {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 74px;
+    height: 58px;
+    border-radius: 36px 36px 12px 12px;
+    background: #ffffff;
+    transform: translateX(-50%);
+}
+
+.brand-person::before,
+.brand-person::after {
+    position: absolute;
+    bottom: 18px;
+    width: 18px;
+    height: 68px;
+    border-radius: 14px 14px 8px 8px;
+    background: #ffffff;
+    content: "";
+}
+
+.brand-person::before {
+    left: -24px;
+    transform: rotate(-8deg);
+}
+
+.brand-person::after {
+    right: -24px;
+    transform: rotate(8deg);
+}
+
+.brand-film {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    left: 0;
+    display: flex;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 5px solid #ffffff;
+    background:
+        repeating-linear-gradient(90deg, #ffffff 0 5px, transparent 5px 11px) top / 100% 6px no-repeat,
+        repeating-linear-gradient(90deg, #ffffff 0 5px, transparent 5px 11px) bottom / 100% 6px no-repeat;
+    font-size: 1.62rem;
+    line-height: 1;
+}
+
+.brand-film span {
+    font-style: normal;
+    font-weight: 700;
+}
+
+.brand-film em {
+    font-weight: 400;
 }
 
 .topnav,
@@ -626,7 +745,7 @@ p {
 
 .genre-list {
     display: grid;
-    gap: 0;
+    gap: 20;
     margin: 14px 0 36px;
     padding: 0;
     list-style: none;
@@ -839,7 +958,8 @@ p {
 
 .movie-copy-layout {
     display: grid;
-    grid-template-columns: minmax(220px, 282px) minmax(0, 1fr);
+    /* Cambiamos el ancho de la columna del póster a 180px fijos */
+    grid-template-columns: 180px minmax(0, 1fr);
     gap: 34px;
     align-items: stretch;
     padding-left: 48px;
@@ -1014,26 +1134,6 @@ p {
 
 .showtime-card span {
     color: rgba(255, 255, 255, 0.72);
-}
-
-.showtime-card .showtime-availability {
-    width: fit-content;
-    padding: 5px 8px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-size: 0.72rem;
-    line-height: 1.1;
-}
-
-.showtime-card .showtime-availability-low {
-    background: rgba(255, 205, 89, 0.22);
-    color: #ffe7a6;
-}
-
-.showtime-card .showtime-availability-none {
-    background: rgba(255, 113, 113, 0.2);
-    color: #ffb8b8;
 }
 
 .ticket-area {
@@ -1227,10 +1327,6 @@ p {
     background: #6c7c89;
     color: rgba(255, 255, 255, 0.68);
     cursor: not-allowed;
-}
-
-.seat-submit:disabled {
-    pointer-events: none;
 }
 
 .seat-selection-screen {
@@ -1714,88 +1810,18 @@ p {
 
 .seat-selected-summary {
     display: grid;
-    gap: 12px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    gap: 4px;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
 }
 
-.seat-selected-summary h2 {
-    margin: 0;
-    color: #ffffff;
-    font-size: var(--font-md);
-    font-weight: 900;
-    line-height: 1;
-    text-transform: uppercase;
+.seat-selected-summary strong {
+    font-size: 0.88rem;
 }
 
-.seat-selection-metrics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin: 0;
-}
-
-.seat-selection-metrics div,
-.seat-selected-list-box {
-    min-width: 0;
-    padding: 10px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.seat-selection-metrics dt,
-.seat-selected-list-box span {
-    margin-bottom: 5px;
+.seat-selected-summary span {
     color: rgba(255, 255, 255, 0.72);
-    font-size: var(--font-xs);
-    font-weight: 900;
-    line-height: 1;
-    text-transform: uppercase;
-}
-
-.seat-selection-metrics dd,
-.seat-selected-list-box strong {
-    display: block;
-    margin: 0;
-    color: #ffffff;
     font-size: var(--font-sm);
-    font-weight: 900;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
-}
-
-.seat-submit-state,
-.seat-submit-message {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: var(--font-sm);
-    font-weight: 900;
-    line-height: 1.35;
-    text-transform: uppercase;
-}
-
-.seat-submit-message {
-    padding: 10px 12px;
-    border-left: 4px solid var(--accent);
-    background: rgba(223, 36, 68, 0.16);
-    color: #ffffff;
-}
-
-.seat-submit-message[hidden] {
-    display: none;
-}
-
-.seat-submit-wrap {
-    display: inline-flex;
-    justify-self: end;
-    align-self: end;
-}
-
-.seat-submit-wrap.is-disabled {
-    cursor: not-allowed;
 }
 
 .seat-submit {
@@ -2690,10 +2716,6 @@ p {
         min-height: 0;
     }
 
-    .seat-submit-wrap {
-        justify-self: start;
-    }
-
     .seat-submit {
         justify-self: start;
     }
@@ -3017,14 +3039,6 @@ p {
         gap: 18px;
     }
 
-    .seat-selection-metrics {
-        grid-template-columns: 1fr;
-    }
-
-    .seat-submit-wrap {
-        width: 100%;
-    }
-
     .seat-submit {
         width: 100%;
         font-size: 0.98rem;
@@ -3052,4 +3066,78 @@ p {
         width: 100%;
         min-width: 0;
     }
+}
+
+/* ==========================================================================
+   Sección Confitería (Vista Visual / Catálogo)
+   ========================================================================== */
+
+.confiteria-shell {
+    /* Hereda los márgenes y ancho de cartelera-shell, pero podemos ajustar si es necesario */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.combo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.combo-card {
+    /* Ajusta los colores al tema actual de tu CSS si es oscuro o claro */
+    background-color: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.combo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.combo-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.combo-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    color: var(--text-color, #1a202c);
+}
+
+.combo-desc {
+    color: var(--text-muted, #718096);
+    font-size: 0.9rem;
+    min-height: 48px;
+    margin-bottom: 1rem;
+}
+
+.combo-price {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: var(--primary-color, #2b6cb0); /* Color de destaque para precio */
+    margin-bottom: 1.5rem;
+}
+
+.combo-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #e2e8f0;
+    color: #a0aec0;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: not-allowed;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: background-color 0.2s ease;
 }

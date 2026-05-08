@@ -24,8 +24,8 @@ if ($isAuthenticated) {
     ];
     $navItems[] = [
         'key' => 'confiteria',
-        'label' => 'Confiteria',
-        'disabled' => true,
+        'label' => 'Confitería',
+        'href' => 'index.php?page=confiteria',
     ];
     $navItems[] = [
         'key' => 'socios',

@@ -94,6 +94,18 @@ switch ($page) {
         render_my_reservations();
         break;
 
+    case 'confiteria':
+        // Asumiendo que usas el mismo patrón de helpers para renderizar.
+        // Si tu proyecto requiere las vistas directamente, puedes cambiarlo a:
+        // require_once __DIR__ . '/../app/views/confiteria.php';
+        if (function_exists('render_confiteria')) {
+            render_confiteria();
+        } else {
+            $activeNav = 'confiteria';
+            require_once __DIR__ . '/../app/views/confiteria.php';
+        }
+        break;
+
     case 'admin':
         render_admin_panel();
         break;
